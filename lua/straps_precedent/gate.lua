@@ -47,7 +47,6 @@ function M.new(ctx, source, input, current)
     check(ctx.bufnr == buf and ctx.cancelled == cancel and vim.api.nvim_buf_is_loaded(buf), "session changed")
     check(vim.b[buf].straps_session == true and type(cancel) == "function", "requires a session")
     check(not cancel(), "cancelled")
-    check(not reg.authorization_active(), "unavailable under contextual authorization")
     check(not reg.scope_parent(buf) and vim.b[buf].straps_parent == nil and not reg.granted(buf)["spawn:gated"],
       "requires a parentless session")
     check(current(), "model route changed")

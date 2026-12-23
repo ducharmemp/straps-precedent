@@ -46,7 +46,7 @@ files can take minutes. Precedent can send excerpts from those results.
 
 DISCLOSURE AND RESULTS                               *precedent-results*
 
-Use a parentless session without contextual authorization or spawn gating.
+Use a parentless session without spawn gating.
 The tool requires net permission and the stock Straps model request route.
 Keep read_file and, for discovery, grep available in their stock forms.
 Nested calls pass through confirmation and guards. Refusal, redaction or a

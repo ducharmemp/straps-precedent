@@ -30,7 +30,7 @@ Use `ranges` to skip discovery and compare live sections. Supply up to eight ran
 
 ## Review disclosure and results
 
-Use a parentless session without contextual authorization or spawn gating. Precedent requires `net` permission. Nested tools retain their confirmation and guard checks. **Review the endpoint and request before choosing Send once.** The request includes the question and excerpts from live buffers, including unsaved edits. The entire encoded body must fit in 32 KiB.
+Use a parentless session without spawn gating. Precedent requires `net` permission. Nested tools retain their confirmation and guard checks. **Review the endpoint and request before choosing Send once.** The request includes the question and excerpts from live buffers, including unsaved edits. The entire encoded body must fit in 32 KiB.
 
 The tool returns a reason for insufficient evidence or ranked findings with paths and inclusive line ranges. Check each citation against the source. Two distinct cited paths qualify a finding as recurring but cannot establish a project rule. See `:help straps-precedent` for limits and setup.
 
