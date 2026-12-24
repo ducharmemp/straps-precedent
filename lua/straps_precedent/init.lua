@@ -32,13 +32,24 @@ end
 
 local function resolve(buf)
   local providers, config = require('straps.provider'), require('straps').config
-  local name = options.provider or providers.resolve_provider(buf, config)
-  return { provider = name, model = options.model or providers.resolve_model(name, buf, config) }
+  local name, _, unresolved = options.provider, nil, nil
+  if not name then name, _, unresolved = providers.resolve_provider(buf, config) end
+  if not name then error('precedent: ' .. unresolved, 0) end
+  if not providers.is_provider(name) then error('precedent: ' .. providers.unknown_provider_error(name), 0) end
+  local model = assert(options.model, 'precedent: missing model')
+  if model == 'session' then
+    local err
+    model, err = providers.resolve_model(name, buf, config)
+    if not model then error('precedent: ' .. (err or 'the session has no ' .. name .. ' model; choose one with :StrapsModel'), 0) end
+  end
+  return { provider = name, model = model }
 end
 
 function M.run(input, ctx)
   local args = vim.deepcopy(input)
   validate(args)
+  if not options.model then error("precedent: set model to a model ID or 'session' in require('straps_precedent').setup()", 0) end
+  resolve(ctx.bufnr)
   local route = require('straps.model_request').prepare(ctx, function() return resolve(ctx.bufnr) end)
   local call, current, root, symbols = require('straps_precedent.gate').new(ctx, source, args, route.current)
   local candidates, unchanged = require('straps_precedent.collector').collect(args, root, call, symbols)

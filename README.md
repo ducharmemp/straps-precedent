@@ -7,10 +7,12 @@ Straps users can ask an agent to find project conventions, compare implementatio
 Add this directory and a Straps checkout with `straps.model_request` to Neovim's `runtimepath`. After Straps setup, call:
 
 ```lua
-require('straps_precedent').setup()
+require('straps_precedent').setup({ model = 'session' })
 ```
 
-Check the session tool list for `precedent`. The default follows the session provider and model. To choose a reviewer, replace the setup call with `require('straps_precedent').setup({ provider = 'openai', model = 'my-model' })`. Use any model ID the selected provider supports for the operation. Straps supplies authentication and routing for `openai`, `anthropic` and `llamacpp`.
+**Set `model` to `'session'` or a model ID.** Without a choice, `precedent` refuses the request before searching. Check the session tool list for `precedent`.
+
+By default, Precedent uses the session provider. The reserved value `'session'` follows the session model for the selected provider. To fix both choices, use `require('straps_precedent').setup({ provider = 'openai', model = 'my-model' })`. Replace `my-model` with an ID the provider supports. Straps supplies authentication and routing for `openai`, `anthropic` and `llamacpp`.
 
 ## Ask about a convention
 
@@ -43,4 +45,4 @@ nvim --clean --headless -c 'helptags doc' -c q
 STRAPS_ROOT="$PWD/../straps" nvim --clean --headless -l tests/run.lua </dev/null
 ```
 
-Check for exit status zero and `ASSERTIONS=` followed by the count. Tests use fixture files, stock Straps tools and simulated model transport and semantic search. They do not measure retrieval quality or provider availability.
+Check for exit status zero and `ASSERTIONS=` followed by the count. `nix flake check path:.` runs the same commands against the Straps revision pinned in `flake.nix`. Tests use fixture files, stock Straps tools and simulated model transport and semantic search. They do not measure retrieval quality or provider availability.

@@ -121,6 +121,41 @@ check(first.id == 'C1' and first.path == src and first.start_line == 2 and first
 check(first.text:find('return live', 1, true) and not first.text:find('disk', 1, true))
 check(finding.kind == 'example' and finding.summary == 'Uses live.')
 check(vim.deep_equal(finding.citations[1], vim.tbl_extend('force', cite('C1', 2), { path = src })))
+
+local precedent, request = require('straps_precedent'), require('straps.model_request')
+local prepare, prepared = request.prepare, false
+request.prepare = function() prepared = true; error('unexpected prepare') end
+precedent.setup()
+local ok, err = pcall(precedent.run, args, ctx)
+request.prepare = prepare
+check(not ok and err == "precedent: set model to a model ID or 'session' in require('straps_precedent').setup()")
+check(not prepared and requests == 1)
+precedent.setup({ provider = 'llamacpp', model = 'session' })
+local unresolved, reason = pcall(precedent.run, args, ctx)
+check(not unresolved and reason == 'precedent: the session has no llamacpp model; choose one with :StrapsModel')
+check(requests == 1)
+precedent.setup({ model = 'session' })
+local providers = require('straps.provider')
+local resolve_provider = providers.resolve_provider
+local function refusal(name, message)
+  providers.resolve_provider = function() return name, 'source', message end
+  local resolved, failure = pcall(precedent.run, args, ctx)
+  providers.resolve_provider = resolve_provider
+  return not resolved and failure
+end
+check(refusal(nil, 'unreadable preference') == 'precedent: unreadable preference')
+check(refusal('bogus') == 'precedent: ' .. providers.unknown_provider_error('bogus'))
+check(requests == 1)
+vim.b[ctx.bufnr].straps_openai_model = 'first-model'
+ask()
+check(model == 'first-model')
+local confirm = vim.fn.confirm
+vim.fn.confirm = function() vim.b[ctx.bufnr].straps_openai_model = 'next-model'; return 2 end
+refused()
+vim.fn.confirm = confirm
+check(vim.b[ctx.bufnr].straps_openai_model == 'next-model')
+ask()
+check(model == 'next-model')
 for _, invalid in ipairs({ 'bad', '{}', '{"findings":[]}', '{"reason":" "}', '{"reason":"a","reason":"b"}',
   answer('example'), answer('rule', cite('C1', 2)), answer('example', cite('C9', 2)), answer('example', cite('C1', 1)),
   answer('example', { id = 'C1', start_line = 2, end_line = 3 }), answer('example', { id = 'C1', start_line = 2, end_line = 2, path = spec }),
