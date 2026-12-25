@@ -43,8 +43,9 @@ selections fail. A search without excerpts returns a reason without sending.
 
 Set semantic to true without scope or ranges to add straps-related search.
 Enable Related's local semantic index first. Its active turn must have the
-same project root as the global working directory. Indexing saved project
-files can take minutes. Precedent can send excerpts from those results.
+same project root as the global working directory. The search does not wait
+for indexing, so an incomplete index can miss files. Precedent can send
+excerpts from the files that the search returns.
 
 DISCLOSURE AND RESULTS                               *precedent-results*
 

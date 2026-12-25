@@ -6,6 +6,11 @@ local function check(value)
 end
 
 local cwd = vim.fn.getcwd()
+local isolated = vim.fn.tempname()
+for _, key in ipairs({ 'HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_STATE_HOME', 'XDG_CACHE_HOME' }) do
+  vim.env[key] = isolated .. '/' .. key
+  vim.fn.mkdir(vim.env[key], 'p')
+end
 vim.opt.rtp:prepend(cwd)
 vim.opt.rtp:prepend(vim.env.STRAPS_ROOT or cwd .. '/../straps')
 require('straps').setup({ render = false })

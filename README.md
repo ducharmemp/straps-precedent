@@ -22,7 +22,7 @@ Give the agent a question such as “Use precedent to compare cancellation in pr
 {"question":"How do providers handle cancellation?"}
 ```
 
-Use `scope` to restrict search to a project-relative directory. Search starts at Neovim's global working directory. Grep searches saved files and replaces the session findings. Symbol names can lead to tests that lack the question terms. The sample can miss tests outside the scope or changes that exist only in memory. Set `semantic: true` on an unscoped question to include local indexing through an enabled straps-related semantic backend with the same project root.
+Use `scope` to restrict search to a project-relative directory. Search starts at Neovim's global working directory. Grep searches saved files and replaces the session findings. Symbol names can lead to tests that lack the question terms. The sample can miss tests outside the scope or changes that exist only in memory. Set `semantic: true` on an unscoped question to add search results from an enabled straps-related semantic index with the same project root. An incomplete index can miss files.
 
 Use `ranges` to skip discovery and compare live sections. Supply up to eight ranges of at most 40 lines each. Use project-relative paths without symlinks.
 
