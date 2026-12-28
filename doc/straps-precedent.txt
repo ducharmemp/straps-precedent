@@ -5,7 +5,8 @@ cited lines before treating a model's interpretation as a requirement.
 
 SETUP                                                *straps-precedent*
 
-Add Straps and straps-precedent to 'runtimepath'. After Straps setup, run: >lua
+Add Straps and straps-precedent to 'runtimepath'. After Straps setup,
+run: >lua
     require('straps_precedent').setup({ model = 'session' })
 <
 Check that `precedent` appears in the session's tool list. Use Straps with
@@ -13,7 +14,9 @@ straps.model_request. Set model to 'session' or a model ID. Without a choice,
 Precedent refuses the request before searching. The provider defaults to the
 session provider. The reserved value 'session' follows the session model for
 the selected provider. To fix both choices, use: >lua
-    require('straps_precedent').setup({ provider = 'openai', model = 'my-model' })
+    require('straps_precedent').setup({
+      provider = 'openai', model = 'my-model',
+    })
 <
 Use openai, anthropic or llamacpp and a model ID the provider supports for
 the request. Each setup replaces prior options. Configure credentials and

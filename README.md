@@ -1,18 +1,14 @@
 # straps-precedent
 
-Straps users can ask an agent to find project conventions, compare implementations and cite exceptions. **Check the cited source before adopting a rule.** The tool verifies locations. The model interprets the examples.
+Straps users can ask an agent to find project conventions, compare implementations and cite exceptions. **Check the cited source before adopting a rule.** The tool verifies locations. The model interprets the examples. An extension for [Straps](https://github.com/ducharmemp/straps).
 
-## Setup
+## Requirements
 
-Add this directory and a Straps checkout with `straps.model_request` to Neovim's `runtimepath`. After Straps setup, call:
+Neovim 0.11 or newer, a Straps version that has `straps.model_request`, and an OpenAI, Anthropic or llama.cpp provider configured in Straps.
 
-```lua
-require('straps_precedent').setup({ model = 'session' })
-```
+## Install
 
-**Set `model` to `'session'` or a model ID.** Without a choice, `precedent` refuses the request before searching. Check the session tool list for `precedent`.
-
-By default, Precedent uses the session provider. The reserved value `'session'` follows the session model for the selected provider. To fix both choices, use `require('straps_precedent').setup({ provider = 'openai', model = 'my-model' })`. Replace `my-model` with an ID the provider supports. Straps supplies authentication and routing for `openai`, `anthropic` and `llamacpp`.
+Included in [straps-suite](https://github.com/ducharmemp/straps-suite) as `extensions.precedent`, with `model = 'session'`.
 
 ## Ask about a convention
 
@@ -36,13 +32,49 @@ Use a parentless session without spawn gating. Precedent requires `net` permissi
 
 The tool returns a reason for insufficient evidence or ranked findings with paths and inclusive line ranges. Check each citation against the source. Two distinct cited paths qualify a finding as recurring but cannot establish a project rule. See `:help straps-precedent` for limits and setup.
 
-## Verify
+## Standalone install
 
-From this directory with Straps in `../straps`, run:
+lazy.nvim:
 
-```sh
-nvim --clean --headless -c 'helptags doc' -c q
-STRAPS_ROOT="$PWD/../straps" nvim --clean --headless -l tests/run.lua </dev/null
+```lua
+{
+  'ducharmemp/straps-precedent',
+  lazy = false,
+  dependencies = { 'ducharmemp/straps' },
+  main = 'straps_precedent',
+  opts = { model = 'session' },
+}
 ```
 
-Check for exit status zero and `ASSERTIONS=` followed by the count. `nix flake check path:.` runs the same commands against the Straps revision pinned in `flake.nix`. Tests use fixture files, stock Straps tools and simulated model transport and semantic search. They do not measure retrieval quality or provider availability.
+Keep your Straps spec with its `setup()` call; lazy.nvim runs it before this extension's setup.
+
+vim.pack (requires Neovim 0.12):
+
+```lua
+vim.pack.add({
+  'https://github.com/ducharmemp/straps',
+  'https://github.com/ducharmemp/straps-precedent',
+})
+require('straps').setup()
+require('straps_precedent').setup({ model = 'session' })
+```
+
+The flake exports checks only. It has no plugin package or Nixvim module.
+
+## Configuration
+
+**Set `model` to `'session'` or a model ID.** Without a choice, `precedent` refuses the request before searching. Check the session tool list for `precedent`.
+
+By default, Precedent uses the session provider. The reserved value `'session'` follows the session model for the selected provider. To fix both choices, use `require('straps_precedent').setup({ provider = 'openai', model = 'my-model' })`. Replace `my-model` with an ID the provider supports. Straps supplies authentication and routing for `openai`, `anthropic` and `llamacpp`.
+
+## Documentation
+
+`:help straps-precedent` covers setup, search, disclosure, results and limits.
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the test commands.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
