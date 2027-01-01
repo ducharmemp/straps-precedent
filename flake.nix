@@ -2,7 +2,7 @@
   description = "Project convention search with source citations for straps.nvim";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/3ec636362e1816bc2f0888fa0fa2c69f1bc9e504";
   inputs.neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay/28cce910aab26a7b01f25205c1407b577f724acc";
-  inputs.straps = { url = "github:ducharmemp/straps/0704ecb53698debee302fe6fe0e3710ce46d6432"; flake = false; };
+  inputs.straps = { url = "github:ducharmemp/straps/e292ec864a5fffa4c90c5b565ef17818ea98738a"; flake = false; };
   outputs = { self, nixpkgs, straps, ... }@inputs:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
